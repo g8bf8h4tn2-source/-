@@ -1,0 +1,209 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Anime Headpat</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  background: linear-gradient(160deg, #25213c, #111827);
+
+  color: white;
+
+  font-family: Arial, sans-serif;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+}
+
+.game {
+
+  width: 100%;
+
+  max-width: 430px;
+
+  min-height: 100vh;
+
+  padding: 28px 20px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: space-around;
+
+  text-align: center;
+
+}
+
+h1 { color: #ffb9d5; font-size: 27px; }
+
+.scene {
+
+  width: 100%;
+
+  height: 390px;
+
+  background: linear-gradient(#74658d, #d19ab5);
+
+  border-radius: 25px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+  position: relative;
+
+  box-shadow: 0 10px 40px #0006;
+
+}
+
+.girl {
+
+  font-size: 150px;
+
+  cursor: pointer;
+
+  user-select: none;
+
+  transition: transform .2s;
+
+  filter: drop-shadow(0 10px 8px #55334a66);
+
+}
+
+.girl:active { transform: scale(1.12) rotate(-4deg); }
+
+#reaction {
+
+  font-size: 19px;
+
+  color: #ffd5e7;
+
+  min-height: 28px;
+
+}
+
+.counter {
+
+  font-size: 22px;
+
+  color: #ffb9d5;
+
+}
+
+button {
+
+  background: #e98eb7;
+
+  color: white;
+
+  border: none;
+
+  padding: 15px 35px;
+
+  border-radius: 30px;
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+}
+
+.hint { color: #d6c6df; font-size: 14px; }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="game">
+
+  <h1>♡ Anime Headpat ♡</h1>
+
+  <div class="scene">
+
+    <div class="girl" id="girl">👧🏻</div>
+
+  </div>
+
+  <div id="reaction">Привет! Ты пришёл?</div>
+
+  <div class="counter">Поглаживаний: <span id="count">0</span></div>
+
+  <button onclick="pat()">Погладить по голове ♡</button>
+
+  <div class="hint">Нажимай на девушку или на кнопку</div>
+
+</div>
+
+<script>
+
+let count = 0;
+
+const girl = document.getElementById("girl");
+
+const reaction = document.getElementById("reaction");
+
+function pat() {
+
+  count++;
+
+  document.getElementById("count").textContent = count;
+
+  girl.textContent = ["👧🏻","😊","🥰","😳","☺️"][count % 5];
+
+  reaction.textContent = [
+
+    "Хи-хи, приятно!",
+
+    "Ещё немного... ♡",
+
+    "Ты такой добрый!",
+
+    "Мне нравится!",
+
+    "Спасибо за заботу!"
+
+  ][count % 5];
+
+  girl.style.transform = "translateY(-9px) scale(1.08)";
+
+  setTimeout(() => girl.style.transform = "", 220);
+
+}
+
+girl.addEventListener("click", pat);
+
+</script>
+
+</body>
+
+</html>
